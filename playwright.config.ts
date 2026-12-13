@@ -27,11 +27,12 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    ...(process.env.CI || process.platform !== 'darwin'
+      ? [{
+          name: 'firefox',
+          use: { ...devices['Desktop Firefox'] },
+        }]
+      : []),
 
     {
       name: 'webkit',
