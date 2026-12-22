@@ -1,1 +1,73 @@
 /* App-specific styles go here */
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes glitch-shake {
+  0% { transform: translate(0); }
+  20% { transform: translate(-3px, 3px); }
+  40% { transform: translate(3px, -3px); }
+  60% { transform: translate(-3px, -3px); }
+  80% { transform: translate(3px, 3px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-pixels {
+  position: relative;
+  overflow: hidden;
+}
+
+.glitch-pixels::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle, #f0f, 8%),
+    radial-gradient(circle, #0ff, 8%),
+    radial-gradient(circle, #0f0, 8%),
+    radial-gradient(circle, #f00, 8%),
+    radial-gradient(circle, #ff0, 8%),
+    radial-gradient(circle, #f0f, 8%),
+    radial-gradient(circle, #0ff, 8%),
+    radial-gradient(circle, #0f0, 8%),
+    radial-gradient(circle, #f00, 8%),
+    radial-gradient(circle, #ff0, 8%),
+    radial-gradient(circle, #f0f, 8%),
+    radial-gradient(circle, #0ff, 8%);
+  background-size: 45px 45px;
+  background-position: 0 0, 20px 10px, 40px 30px, 60px 50px, 80px 70px, 100px 90px, 120px 110px, 140px 130px, 160px 150px, 180px 170px, 200px 190px, 220px 210px;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  animation: pixels-jitter 0.08s infinite;
+  pointer-events: none;
+  z-index: 100;
+}
+
+@keyframes pixels-jitter {
+  0% {
+    background-position: 0 0, 20px 10px, 40px 30px, 60px 50px, 80px 70px, 100px 90px, 120px 110px, 140px 130px, 160px 150px, 180px 170px, 200px 190px, 220px 210px;
+    filter: hue-rotate(0deg) contrast(250%) brightness(180%);
+    opacity: 0.8;
+    transform: translate(0, 0);
+  }
+  50% {
+    background-position: 25px 40px, 10px 60px, 50px 80px, 70px 100px, 90px 120px, 110px 140px, 130px 160px, 150px 180px, 170px 200px, 190px 220px, 210px 240px, 230px 260px;
+    filter: hue-rotate(180deg) contrast(300%) brightness(200%);
+    opacity: 1;
+    transform: translate(-2px, 2px);
+  }
+  100% {
+    background-position: 0 0, 20px 10px, 40px 30px, 60px 50px, 80px 70px, 100px 90px, 120px 110px, 140px 130px, 160px 150px, 180px 170px, 200px 190px, 220px 210px;
+    filter: hue-rotate(360deg) contrast(250%) brightness(180%);
+    opacity: 0.8;
+    transform: translate(2px, -2px);
+  }
+}
+
+.glitch-broken {
+  animation: glitch-shake 0.15s infinite;
+  filter: contrast(200%) brightness(150%) hue-rotate(90deg) blur(1px);
+  background-color: #000;
+}

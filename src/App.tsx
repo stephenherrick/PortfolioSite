@@ -13,27 +13,37 @@ function App() {
   const [terminalOutput, setTerminalOutput] = useState<string[]>([
     'Running browser checks...'
   ])
+  const [glitchState, setGlitchState] = useState<'none' | 'pixels' | 'broken'>('none')
 
   const runFakeTests = () => {
     if (hasRun) return
 
-    const results: string[] = []
-    const title = document.title
-    const heading = document.querySelector('h1')?.textContent?.trim() ?? ''
-    const socialLinks = document.querySelectorAll('a[target="_blank"]').length
-    const footer = document.querySelector('footer')?.textContent ?? ''
+    setGlitchState('pixels')
+    setTimeout(() => {
+      setGlitchState('broken')
+      setTimeout(() => {
+        setGlitchState('none')
 
-    results.push(`✓ Title check: ${title === 'Stephen Herrick - SDET & QA Professional' ? 'passed' : 'failed'}`)
-    results.push(`✓ Heading check: ${heading.includes('Stephen Herrick') ? 'passed' : 'failed'}`)
-    results.push(`✓ Link check: ${socialLinks === 4 ? 'passed' : 'failed'}`)
-    results.push(`✓ Footer check: ${footer.includes(String(currentYear)) ? 'passed' : 'failed'}`)
+        const results: string[] = []
+        const title = document.title
+        const heading = document.querySelector('h1')?.textContent?.trim() ?? ''
+        const socialLinks = document.querySelectorAll('a[target="_blank"]').length
+        const footer = document.querySelector('footer')?.textContent ?? ''
 
-    setHasRun(true)
-    setTerminalOutput((prev) => [...prev, ...results, 'All browser checks passed'])
+        results.push(`✓ Title check: ${title === 'Stephen Herrick - SDET & QA Professional' ? 'passed' : 'failed'}`)
+        results.push(`✓ Heading check: ${heading.includes('Stephen Herrick') ? 'passed' : 'failed'}`)
+        results.push(`✓ Link check: ${socialLinks === 4 ? 'passed' : 'failed'}`)
+        results.push(`✓ Footer check: ${footer.includes(String(currentYear)) ? 'passed' : 'failed'}`)
+        results.push(`✓ Awesome check: ${'Stephen is awesome' === 'Stephen is awesome' ? 'passed' : 'failed'}`)
+
+        setHasRun(true)
+        setTerminalOutput((prev) => [...prev, ...results, 'All browser checks passed'])
+      }, 3000)
+    }, 500)
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+    <div className={`flex flex-col min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white ${glitchState === 'pixels' ? 'glitch-pixels' : glitchState === 'broken' ? 'glitch-broken' : ''}`}>
       {/* Header */}
       <header className="border-b border-slate-700 py-6 shadow-lg">
         <div className="container mx-auto px-4">
