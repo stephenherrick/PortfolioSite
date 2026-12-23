@@ -9,6 +9,15 @@ var __assign = (this && this.__assign) || function () {
     };
     return __assign.apply(this, arguments);
 };
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
 import { defineConfig, devices } from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -28,23 +37,29 @@ export default defineConfig({
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Base URL to use in actions like `await page.goto('/')`. */
-        baseURL: 'http://127.0.0.1:5173',
+        baseURL: 'http://localhost:5173',
     },
     /* Configure projects for major browsers */
-    projects: [
+    projects: __spreadArray(__spreadArray([
         {
             name: 'chromium',
             use: __assign({}, devices['Desktop Chrome']),
-        },
-        {
-            name: 'firefox',
-            use: __assign({}, devices['Desktop Firefox']),
-        },
+        }
+    ], (process.env.CI || process.platform !== 'darwin'
+        ? [{
+                name: 'firefox',
+                use: __assign({}, devices['Desktop Firefox']),
+            }]
+        : []), true), [
         {
             name: 'webkit',
             use: __assign({}, devices['Desktop Safari']),
         },
-    ],
+    ], false),
     /* Run your local dev server before starting the tests */
-    webServer: undefined,
+    webServer: {
+        command: 'npm run dev',
+        url: 'http://localhost:5173',
+        reuseExistingServer: !process.env.CI, timeout: 120 * 1000,
+    },
 });

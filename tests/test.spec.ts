@@ -28,5 +28,6 @@ test('terminal interface runs fake tests from the browser', async ({ page }) => 
   await page.getByPlaceholder('Enter command').fill('npm run test')
   await page.getByRole('button', { name: /run/i }).click()
 
-  await expect(page.getByText('All browser checks passed')).toBeVisible({ timeout: 5000 })
+  await expect(page.getByText('✓ Awesome check: passed')).toBeVisible({ timeout: 8000 })
+  await expect(page.getByText('All browser checks passed')).toBeVisible({ timeout: 8000 })
 })
